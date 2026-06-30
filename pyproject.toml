@@ -1,7 +1,7 @@
 [project]
-name = "event-driven-governance"
+name = "governanca-orientada-a-eventos-pipefy"
 version = "0.1.0"
-description = "Event-Driven Tech Governance Engine — COE automation for SLA, payments and expense classification"
+description = "Governança Orientada a Eventos + Pipefy — Motor de governança automatizado para COE com SLA, classificação OPEX/CAPEX e IA"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",

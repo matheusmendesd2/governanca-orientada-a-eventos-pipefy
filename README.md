@@ -1,4 +1,4 @@
-# Event-Driven Tech Governance Engine
+# Governança Orientada a Eventos + Pipefy
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=for-the-badge&logo=fastapi&logoColor=white)
@@ -201,7 +201,7 @@ O ciclo de governança é continuamente monitorado através de:
 
 ```bash
 # Clone o repositório
-git clone https://github.com/matheusmendesd2/event-driven-governance.git
+git clone https://github.com/matheusmendesd2/governanca-orientada-a-eventos-pipefy.git
 cd event-driven-governance
 
 # Instale as dependências com uv

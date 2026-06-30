@@ -11,8 +11,8 @@ from app.core.logging_ import configure_logging
 configure_logging()
 
 app = FastAPI(
-    title="Event-Driven Tech Governance Engine",
-    description="Motor de governança para COE — SLA, pagamentos e classificação de despesas",
+    title="Governança Orientada a Eventos + Pipefy",
+    description="Motor de governança automatizado para COE — SLA, classificação OPEX/CAPEX e IA",
     version="0.1.0",
 )
 
