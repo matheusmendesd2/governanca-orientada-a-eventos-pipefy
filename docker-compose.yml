@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: governance
+      POSTGRES_PASSWORD: ${GOV_DB_PASSWORD:-governance}
+      POSTGRES_DB: governance
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U governance"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      GOV_DATABASE_URL: "postgresql+asyncpg://governance:${GOV_DB_PASSWORD:-governance}@db:5432/governance"
+      GOV_PIPEFY_API_URL: "${GOV_PIPEFY_API_URL:-https://api.pipefy.com/graphql}"
+      GOV_PIPEFY_TOKEN: "${GOV_PIPEFY_TOKEN:-}"
+      GOV_LLM_API_KEY: "${GOV_LLM_API_KEY:-}"
+      GOV_LLM_MODEL: "${GOV_LLM_MODEL:-gemini-2.0-flash}"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
