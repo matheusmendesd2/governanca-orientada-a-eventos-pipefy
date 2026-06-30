@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 
 from app.core.config import settings
 from app.domain.llm_parser import LLMParser, TechnicalLogParsed
@@ -20,17 +21,15 @@ Responda APENAS com o JSON, sem formatação adicional.
 
 class GeminiLLMParser(LLMParser):
     def __init__(self) -> None:
-        genai.configure(api_key=settings.llm_api_key)  # type: ignore[attr-defined]
-        self._model = genai.GenerativeModel(  # type: ignore[attr-defined]
-            settings.llm_model,
-            generation_config={
-                "response_mime_type": "application/json",
-                "temperature": 0.1,
-            },
-        )
+        self._client = genai.Client(api_key=settings.llm_api_key)
 
     async def parse_technical_log(self, raw_text: str) -> TechnicalLogParsed:
-        response = await self._model.generate_content_async(
-            _PROMPT.format(technical_log=raw_text)
+        response = await self._client.aio.models.generate_content(
+            model=settings.llm_model,
+            contents=_PROMPT.format(technical_log=raw_text),
+            config=types.GenerateContentConfig(
+                temperature=0.1,
+            ),
         )
-        return TechnicalLogParsed.model_validate_json(response.text)
+        text = response.text or "{}"
+        return TechnicalLogParsed.model_validate_json(text)
